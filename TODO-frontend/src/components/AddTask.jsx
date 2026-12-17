@@ -38,6 +38,7 @@ function AddTask({ onTaskAdded }) {
           type="text"
           name="title"
           placeholder="Enter a new task..."
+          className="py-2"
           value={title}
           onChange={(e) => {
             setTitle(e.target.value);
@@ -45,7 +46,7 @@ function AddTask({ onTaskAdded }) {
           }}
           isInvalid={!!error}
         />
-        <Button type="submit" variant="primary" disabled={loading}>
+        <Button type="submit" variant="primary" className="px-4" disabled={loading}>
           {loading ? "Adding..." : "Add Task"}
         </Button>
         <Form.Control.Feedback type="invalid">
