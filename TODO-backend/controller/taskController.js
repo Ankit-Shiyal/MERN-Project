@@ -3,7 +3,7 @@ import HttpError from "../middleware/HttpError.js";
 
 const getAllTasks = async (req, res, next) => {
     try {
-        const tasks = await modelTask.find().sort({ createdAt: -1 });
+        const tasks = await modelTask.find().sort({ createdAt: 1 });
         res.status(200).json(tasks);
     } catch (error) {
         next(new HttpError(error.message, 500));
