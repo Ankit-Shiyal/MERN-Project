@@ -7,7 +7,7 @@ export async function getAllTasks() {
     const res = await axios.get(`${BASE_URL}`);
     return res.data;
   } catch (error) {
-    throw new Error(error.response?.data?.message || error.message);
+    throw new Error(error.message);
   }
 }
 
@@ -19,7 +19,7 @@ export async function addTask(taskData) {
     }
     return res.data;
   } catch (error) {
-    throw new Error(error.response?.data?.message || error.message);
+    throw new Error(error.message);
   }
 }
 
@@ -31,6 +31,6 @@ export async function deleteTask(id) {
     }
     return res.data;
   } catch (error) {
-    throw new Error(error.response?.data?.message || error.message);
+    throw new Error(error.message);
   }
 }
